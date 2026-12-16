@@ -1,0 +1,21 @@
+# Image for option B (claude.md: Generation engine): vLLM generation AND Hugging Face replay of the same run.
+# vLLM pins its own torch, so this image differs from requirements.txt (torch 2.15.0, transformers 5.23.0).
+# A run uses one image for both generation and replay. Linux + CUDA only (Modal); not installed locally.
+# Versions chosen 2026-11-25: vllm 0.34.0 (released 2026-11-16) requires torch==2.14.0, transformers<5.23.
+
+vllm==0.34.0
+torch==2.14.0
+transformers==5.22.2
+tokenizers==0.23.3
+accelerate==1.16.0
+huggingface-hub==2.4.0
+safetensors==0.8.0
+numpy==2.3.5           # 2.4.6 (requirements.txt) conflicts with vLLM 0.34.0 dependencies
+pandas==3.1.1
+pyarrow==26.0.1
+pyyaml==6.0.3
+scikit-learn==1.9.1
+math-verify==0.9.0
+
+# Full lock of everything this resolves to (Linux x86_64, Python 3.11): requirements-vllm.lock.txt.
+# The Modal image installs the lock, so transitive packages cannot drift between runs.
