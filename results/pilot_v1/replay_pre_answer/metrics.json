@@ -1,0 +1,187 @@
+{
+  "variant": "replay_pre_answer",
+  "counts": {
+    "attempts_total": 800,
+    "excluded_capped": 0,
+    "excluded_no_position": 2,
+    "attempts_scored": 798
+  },
+  "all": {
+    "text": {
+      "auroc": 0.8919088656407584,
+      "auroc_pooled": 0.8171614100185528,
+      "within_problem_auroc": 0.5439732142857143,
+      "n_attempts": 798,
+      "n_problems": 100,
+      "n_mixed_problems": 8,
+      "accuracy": 0.9649122807017544
+    },
+    "probe": {
+      "auroc": 0.9268454727389184,
+      "auroc_pooled": 0.8616883116883116,
+      "within_problem_auroc": 0.674404761904762,
+      "n_attempts": 798,
+      "n_problems": 100,
+      "n_mixed_problems": 8,
+      "accuracy": 0.9649122807017544
+    }
+  },
+  "strict": {
+    "text": {
+      "auroc": 0.9115396927016646,
+      "auroc_pooled": 0.835456475583864,
+      "within_problem_auroc": 0.5859693877551021,
+      "n_attempts": 646,
+      "n_problems": 81,
+      "n_mixed_problems": 7,
+      "accuracy": 0.9721362229102167
+    },
+    "probe": {
+      "auroc": 0.9223841326194079,
+      "auroc_pooled": 0.894904458598726,
+      "within_problem_auroc": 0.7231292517006802,
+      "n_attempts": 646,
+      "n_problems": 81,
+      "n_mixed_problems": 7,
+      "accuracy": 0.9721362229102167
+    }
+  },
+  "chosen": {
+    "text": [
+      {
+        "fold": 0,
+        "name": "C=10",
+        "C": 10.0,
+        "val_auroc": 0.9006591241523942
+      },
+      {
+        "fold": 1,
+        "name": "C=100",
+        "C": 100.0,
+        "val_auroc": 0.9236538243891186
+      },
+      {
+        "fold": 2,
+        "name": "C=10",
+        "C": 10.0,
+        "val_auroc": 0.8891031644135898
+      },
+      {
+        "fold": 3,
+        "name": "C=1",
+        "C": 1.0,
+        "val_auroc": 0.9602029914529915
+      },
+      {
+        "fold": 4,
+        "name": "C=10",
+        "C": 10.0,
+        "val_auroc": 0.7891346032659324
+      }
+    ],
+    "probe": [
+      {
+        "fold": 0,
+        "name": "layer=11,C=0.1",
+        "layer": 11,
+        "C": 0.1,
+        "val_auroc": 0.9610420350866211
+      },
+      {
+        "fold": 1,
+        "name": "layer=10,C=10",
+        "layer": 10,
+        "C": 10.0,
+        "val_auroc": 0.9530492655492656
+      },
+      {
+        "fold": 2,
+        "name": "layer=20,C=0.0001",
+        "layer": 20,
+        "C": 0.0001,
+        "val_auroc": 0.9389008197793572
+      },
+      {
+        "fold": 3,
+        "name": "layer=4,C=0.001",
+        "layer": 4,
+        "C": 0.001,
+        "val_auroc": 0.9754168761521703
+      },
+      {
+        "fold": 4,
+        "name": "layer=20,C=0.001",
+        "layer": 20,
+        "C": 0.001,
+        "val_auroc": 0.9190807942057941
+      }
+    ]
+  },
+  "ci": {
+    "method": "bootstrap over problems within folds, 2000 resamples, 95% percentile",
+    "all": {
+      "text": {
+        "auroc": [
+          0.7990709650477735,
+          0.9494346336204357
+        ],
+        "within_problem_auroc": [
+          0.336969246031746,
+          0.763474702380952
+        ]
+      },
+      "probe": {
+        "auroc": [
+          0.8527709380693482,
+          0.9726194845578362
+        ],
+        "within_problem_auroc": [
+          0.49332142857142863,
+          0.8452465986394557
+        ]
+      },
+      "probe - text": {
+        "auroc": [
+          -0.03006728077260935,
+          0.10935927396341111
+        ],
+        "within_problem_auroc": [
+          -0.04834027777777777,
+          0.3442410714285712
+        ]
+      }
+    },
+    "strict": {
+      "text": {
+        "auroc": [
+          0.8001146191928148,
+          0.9808743169398907
+        ],
+        "within_problem_auroc": [
+          0.3586309523809524,
+          0.8285714285714285
+        ]
+      },
+      "probe": {
+        "auroc": [
+          0.8375564752149259,
+          0.9825295394260911
+        ],
+        "within_problem_auroc": [
+          0.5306160241874528,
+          0.8829365079365079
+        ]
+      },
+      "probe - text": {
+        "auroc": [
+          -0.05086237369361639,
+          0.08546430244944536
+        ],
+        "within_problem_auroc": [
+          -0.08333333333333326,
+          0.38886054421768695
+        ]
+      }
+    }
+  }
+}
