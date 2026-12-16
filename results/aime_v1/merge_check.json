@@ -1,0 +1,28 @@
+{
+  "engine": "vllm",
+  "n_problems": 117,
+  "missing_problems": [],
+  "n_attempts": 936,
+  "capture_consistent_fraction": null,
+  "hit_cap": 30,
+  "env": {
+    "gpu_model": "A100-80GB",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "dtype": "torch.bfloat16",
+    "gpu_variants": {
+      "NVIDIA A100-SXM4-80GB": 936
+    }
+  },
+  "gen_env": {
+    "gpu_model": "A100-80GB",
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "dtype": "bfloat16",
+    "gpu_variants": {
+      "NVIDIA A100-SXM4-80GB": 936
+    }
+  },
+  "eos_appended": 0
+}

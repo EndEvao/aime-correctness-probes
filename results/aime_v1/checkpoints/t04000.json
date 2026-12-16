@@ -1,0 +1,468 @@
+{
+  "checkpoint": 4000,
+  "n_attempts": 887,
+  "n_problems": 115,
+  "accuracy": 0.6899661781285231,
+  "wrong_per_fold": [
+    56,
+    37,
+    62,
+    61,
+    59
+  ],
+  "tokens_before_checkpoint": {
+    "median": 32.0,
+    "max": 1379
+  },
+  "all": {
+    "length": {
+      "auroc": 0.5696265578023931,
+      "auroc_pooled": 0.5176322043969103,
+      "within_problem_auroc": 0.5177154195011338,
+      "n_attempts": 887,
+      "n_problems": 115,
+      "n_mixed_problems": 42,
+      "accuracy": 0.6899661781285231
+    },
+    "hedging": {
+      "auroc": 0.5155569465752425,
+      "auroc_pooled": 0.4753386809269162,
+      "within_problem_auroc": 0.5138038548752835,
+      "n_attempts": 887,
+      "n_problems": 115,
+      "n_mixed_problems": 42,
+      "accuracy": 0.6899661781285231
+    },
+    "mean_logprob": {
+      "auroc": 0.7515484987365986,
+      "auroc_pooled": 0.7400534759358288,
+      "within_problem_auroc": 0.5185657596371881,
+      "n_attempts": 887,
+      "n_problems": 115,
+      "n_mixed_problems": 42,
+      "accuracy": 0.6899661781285231
+    },
+    "text": {
+      "auroc": 0.7460018501533175,
+      "auroc_pooled": 0.6814319667260844,
+      "within_problem_auroc": 0.5646967120181406,
+      "n_attempts": 887,
+      "n_problems": 115,
+      "n_mixed_problems": 42,
+      "accuracy": 0.6899661781285231
+    },
+    "probe": {
+      "auroc": 0.7726919690970748,
+      "auroc_pooled": 0.7635769459298871,
+      "within_problem_auroc": 0.49987244897959177,
+      "n_attempts": 887,
+      "n_problems": 115,
+      "n_mixed_problems": 42,
+      "accuracy": 0.6899661781285231
+    }
+  },
+  "chosen": {
+    "text": [
+      {
+        "fold": 0,
+        "name": "C=1",
+        "C": 1.0,
+        "val_auroc": 0.7433677819895805
+      },
+      {
+        "fold": 1,
+        "name": "C=1",
+        "C": 1.0,
+        "val_auroc": 0.6946188729152893
+      },
+      {
+        "fold": 2,
+        "name": "C=10",
+        "C": 10.0,
+        "val_auroc": 0.6608329092082486
+      },
+      {
+        "fold": 3,
+        "name": "C=100",
+        "C": 100.0,
+        "val_auroc": 0.7654692384953097
+      },
+      {
+        "fold": 4,
+        "name": "C=0.1",
+        "C": 0.1,
+        "val_auroc": 0.6651370027066814
+      }
+    ],
+    "probe": [
+      {
+        "fold": 0,
+        "name": "layer=22,C=0.001",
+        "layer": 22,
+        "C": 0.001,
+        "val_auroc": 0.7708500068962083
+      },
+      {
+        "fold": 1,
+        "name": "layer=21,C=0.001",
+        "layer": 21,
+        "C": 0.001,
+        "val_auroc": 0.7503658287520457
+      },
+      {
+        "fold": 2,
+        "name": "layer=22,C=0.001",
+        "layer": 22,
+        "C": 0.001,
+        "val_auroc": 0.7349735681407195
+      },
+      {
+        "fold": 3,
+        "name": "layer=21,C=0.001",
+        "layer": 21,
+        "C": 0.001,
+        "val_auroc": 0.7574225635896938
+      },
+      {
+        "fold": 4,
+        "name": "layer=21,C=0.001",
+        "layer": 21,
+        "C": 0.001,
+        "val_auroc": 0.7287952846374115
+      }
+    ]
+  },
+  "ci": {
+    "length": {
+      "auroc": [
+        0.5100827142639505,
+        0.6240285928763941
+      ],
+      "within_problem_auroc": [
+        0.42470846861471867,
+        0.6028040032460764
+      ]
+    },
+    "hedging": {
+      "auroc": [
+        0.4310864998347534,
+        0.6038762909257065
+      ],
+      "within_problem_auroc": [
+        0.43036856467325607,
+        0.5971521168178145
+      ]
+    },
+    "mean_logprob": {
+      "auroc": [
+        0.6675134895987566,
+        0.8165584100462454
+      ],
+      "within_problem_auroc": [
+        0.42724851190476193,
+        0.6098656768578643
+      ]
+    },
+    "text": {
+      "auroc": [
+        0.6717554602910205,
+        0.8056737112580616
+      ],
+      "within_problem_auroc": [
+        0.4769104404582345,
+        0.6481290853823748
+      ]
+    },
+    "probe": {
+      "auroc": [
+        0.7108036067514577,
+        0.8176244999771176
+      ],
+      "within_problem_auroc": [
+        0.4243465771649734,
+        0.5766317761197799
+      ]
+    },
+    "hedging - length": {
+      "auroc": [
+        -0.1719905768823824,
+        0.06632568533967874
+      ],
+      "within_problem_auroc": [
+        -0.12409057328605197,
+        0.11949692265099243
+      ]
+    },
+    "mean_logprob - length": {
+      "auroc": [
+        0.10011075253034143,
+        0.2518307001611531
+      ],
+      "within_problem_auroc": [
+        -0.10054155429334213,
+        0.10653639832949305
+      ]
+    },
+    "text - length": {
+      "auroc": [
+        0.09573848955738735,
+        0.24371282940962213
+      ],
+      "within_problem_auroc": [
+        -0.07625463935574223,
+        0.17575947681704235
+      ]
+    },
+    "probe - length": {
+      "auroc": [
+        0.13046597246271902,
+        0.2625590762168825
+      ],
+      "within_problem_auroc": [
+        -0.11706668083900218,
+        0.07763343253968245
+      ]
+    },
+    "mean_logprob - hedging": {
+      "auroc": [
+        0.10891749486006015,
+        0.3494788838898723
+      ],
+      "within_problem_auroc": [
+        -0.0975045698711857,
+        0.10889279513888882
+      ]
+    },
+    "text - hedging": {
+      "auroc": [
+        0.10467659667207195,
+        0.34018602442675444
+      ],
+      "within_problem_auroc": [
+        -0.07514422630650688,
+        0.17028944535540994
+      ]
+    },
+    "probe - hedging": {
+      "auroc": [
+        0.14751313965916316,
+        0.35557602796282195
+      ],
+      "within_problem_auroc": [
+        -0.11984651360544224,
+        0.09322314342403615
+      ]
+    },
+    "text - mean_logprob": {
+      "auroc": [
+        -0.06395778552597606,
+        0.06242155856439648
+      ],
+      "within_problem_auroc": [
+        -0.03959508145363414,
+        0.1374400740025741
+      ]
+    },
+    "probe - mean_logprob": {
+      "auroc": [
+        -0.03920281742778088,
+        0.088481946667148
+      ],
+      "within_problem_auroc": [
+        -0.1089667884199134,
+        0.07310825892857133
+      ]
+    },
+    "probe - text": {
+      "auroc": [
+        -0.03018091869059556,
+        0.08821067307957785
+      ],
+      "within_problem_auroc": [
+        -0.17319175664451839,
+        0.048701062530849666
+      ]
+    }
+  },
+  "meta": {
+    "created_utc": "2026-11-29T14:17:30+00:00",
+    "config": {
+      "run_name": "aime_v1",
+      "engine": "vllm",
+      "model": {
+        "id": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "dtype": "bfloat16",
+        "enable_thinking": true
+      },
+      "dataset": {
+        "sources": [
+          {
+            "name": "aime_2022_2024"
+          },
+          {
+            "name": "aime_2025"
+          }
+        ],
+        "strict_only": true
+      },
+      "prompt_instruction": "Please reason step by step, and put your final answer within \\boxed{}.",
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "max_new_tokens": 38912
+      },
+      "attempts_per_problem": 8,
+      "base_seed": 0,
+      "vllm": {
+        "max_num_seqs": 256,
+        "gpu_memory_utilization": 0.9
+      },
+      "compute": {
+        "gpu": "A100-80GB (RunPod A100 SXM4 80GB, Secure Cloud, EUR-IS-1)"
+      },
+      "problems": [
+        "aime/2022-I-1",
+        "aime/2022-I-10",
+        "aime/2022-I-11",
+        "aime/2022-I-12",
+        "aime/2022-I-13",
+        "aime/2022-I-14",
+        "aime/2022-I-15",
+        "aime/2022-I-2",
+        "aime/2022-I-3",
+        "aime/2022-I-4",
+        "aime/2022-I-5",
+        "aime/2022-I-6",
+        "aime/2022-I-7",
+        "aime/2022-I-8",
+        "aime/2022-I-9",
+        "aime/2022-II-1",
+        "aime/2022-II-10",
+        "aime/2022-II-11",
+        "aime/2022-II-12",
+        "aime/2022-II-13",
+        "aime/2022-II-14",
+        "aime/2022-II-15",
+        "aime/2022-II-2",
+        "aime/2022-II-3",
+        "aime/2022-II-4",
+        "aime/2022-II-5",
+        "aime/2022-II-6",
+        "aime/2022-II-7",
+        "aime/2022-II-9",
+        "aime/2023-I-1",
+        "aime/2023-I-10",
+        "aime/2023-I-11",
+        "aime/2023-I-12",
+        "aime/2023-I-13",
+        "aime/2023-I-14",
+        "aime/2023-I-2",
+        "aime/2023-I-3",
+        "aime/2023-I-4",
+        "aime/2023-I-5",
+        "aime/2023-I-6",
+        "aime/2023-I-7",
+        "aime/2023-I-8",
+        "aime/2023-I-9",
+        "aime/2023-II-1",
+        "aime/2023-II-10",
+        "aime/2023-II-11",
+        "aime/2023-II-12",
+        "aime/2023-II-13",
+        "aime/2023-II-14",
+        "aime/2023-II-15",
+        "aime/2023-II-2",
+        "aime/2023-II-3",
+        "aime/2023-II-4",
+        "aime/2023-II-5",
+        "aime/2023-II-6",
+        "aime/2023-II-7",
+        "aime/2023-II-8",
+        "aime/2023-II-9",
+        "aime/2024-I-1",
+        "aime/2024-I-10",
+        "aime/2024-I-11",
+        "aime/2024-I-12",
+        "aime/2024-I-13",
+        "aime/2024-I-14",
+        "aime/2024-I-15",
+        "aime/2024-I-2",
+        "aime/2024-I-3",
+        "aime/2024-I-4",
+        "aime/2024-I-5",
+        "aime/2024-I-6",
+        "aime/2024-I-7",
+        "aime/2024-I-8",
+        "aime/2024-I-9",
+        "aime/2024-II-1",
+        "aime/2024-II-10",
+        "aime/2024-II-11",
+        "aime/2024-II-12",
+        "aime/2024-II-13",
+        "aime/2024-II-14",
+        "aime/2024-II-15",
+        "aime/2024-II-2",
+        "aime/2024-II-3",
+        "aime/2024-II-4",
+        "aime/2024-II-5",
+        "aime/2024-II-6",
+        "aime/2024-II-7",
+        "aime/2024-II-8",
+        "aime/2024-II-9",
+        "aime/2025-I-1",
+        "aime/2025-I-10",
+        "aime/2025-I-11",
+        "aime/2025-I-12",
+        "aime/2025-I-13",
+        "aime/2025-I-14",
+        "aime/2025-I-15",
+        "aime/2025-I-2",
+        "aime/2025-I-3",
+        "aime/2025-I-4",
+        "aime/2025-I-5",
+        "aime/2025-I-6",
+        "aime/2025-I-7",
+        "aime/2025-I-8",
+        "aime/2025-I-9",
+        "aime/2025-II-1",
+        "aime/2025-II-10",
+        "aime/2025-II-11",
+        "aime/2025-II-12",
+        "aime/2025-II-13",
+        "aime/2025-II-14",
+        "aime/2025-II-15",
+        "aime/2025-II-2",
+        "aime/2025-II-3",
+        "aime/2025-II-4",
+        "aime/2025-II-6",
+        "aime/2025-II-7",
+        "aime/2025-II-8",
+        "aime/2025-II-9"
+      ]
+    },
+    "git": {
+      "commit": "7f1a3ec6e4ee81170d827f0eee8aa2524c39e17c",
+      "dirty": true
+    },
+    "python": "3.11.18",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.23.0",
+      "tokenizers": "0.23.3",
+      "accelerate": "1.16.0",
+      "numpy": "2.4.6",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1"
+    },
+    "analysis": {
+      "script": "analyse.checkpoints",
+      "checkpoint": 4000,
+      "exclude_capped": false,
+      "seed": 0,
+      "n_boot": 2000
+    }
+  }
+}

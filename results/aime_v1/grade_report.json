@@ -1,0 +1,11 @@
+{
+  "n_attempts": 936,
+  "accuracy": 0.7061965811965812,
+  "accuracy_strict": 0.7061965811965812,
+  "n_strict_problems": 117,
+  "n_hit_cap": 30,
+  "n_no_boxed_answer": 30,
+  "n_math_verify_errors": 0,
+  "n_disagreements": 0,
+  "disagreements": []
+}
