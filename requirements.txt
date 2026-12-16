@@ -1,0 +1,32 @@
+# Python 3.11 (conda env "mathreason")
+#   conda create -n mathreason python=3.11 -y
+#   conda activate mathreason
+#   pip install -r requirements.txt
+#   python -m ipykernel install --user --name mathreason --display-name "Python (mathreason)"
+#
+# Exact versions installed 2026-11-17. The cloud GPU run must use these same versions;
+# there, install the CUDA build of the same torch version.
+
+torch==2.15.0
+transformers==5.23.0
+tokenizers==0.23.3
+accelerate==1.16.0
+huggingface-hub==2.4.0
+safetensors==0.8.0
+scikit-learn==1.9.1
+numpy==2.4.6
+pandas==3.1.1
+pyarrow==26.0.1
+scipy==1.17.1
+pyyaml==6.0.3
+matplotlib==3.11.2
+math-verify==0.9.0
+
+# cloud (Stage 1 runs on Modal)
+modal==1.6.4
+
+# notebooks
+ipykernel==7.4.0
+
+# tests
+pytest==9.2.0

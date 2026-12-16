@@ -1,0 +1,50 @@
+# DEVELOPMENT ONLY (claude.md: Kaggle runs are development only and never mixed into study data).
+# Smoke test of option B (vLLM generation + Hugging Face replay) on a Kaggle T4, run from
+# notebooks/kaggle_vllm_smoke.ipynb. It checks that the code works with the real vLLM, not speed or accuracy:
+# - fp16, because the T4 has no native bf16 (the study uses bf16)
+# - 4096-token cap instead of 32768, so a 16 GB GPU fits and both stop paths (eos and cap) occur
+# - vLLM and torch versions are whatever installs on Kaggle, not requirements-vllm.lock.txt
+# Same 5 problems as configs/vllm_bench.yaml and configs/dev.yaml.
+run_name: vllm_smoke_kaggle
+
+engine: vllm
+
+model:
+  id: Qwen/Qwen3-4B
+  revision: 1cfa9a7208912126459214e8b04321603b3df60c
+  dtype: float16
+  enable_thinking: true
+
+dataset:
+  repo: HuggingFaceH4/MATH-500
+  revision: 6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be
+
+prompt_instruction: "Please reason step by step, and put your final answer within \\boxed{}."
+
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  max_new_tokens: 4096
+
+attempts_per_problem: 8
+base_seed: 0          # per-problem seed = common.problem_seed(base_seed, problem_id)
+
+vllm:
+  max_num_seqs: 40                # all 5 x 8 attempts at once
+  gpu_memory_utilization: 0.85
+
+compute:
+  gpu: Kaggle T4 (development only)
+
+problems:
+  # level 1
+  - test/algebra/1303.json
+  # level 2
+  - test/number_theory/234.json
+  # level 3
+  - test/algebra/2102.json
+  # level 4
+  - test/algebra/1338.json
+  # level 5
+  - test/counting_and_probability/216.json

@@ -1,0 +1,133 @@
+run_name: pilot_v1
+
+model:
+  id: Qwen/Qwen3-4B
+  revision: 1cfa9a7208912126459214e8b04321603b3df60c
+  dtype: bfloat16
+  enable_thinking: true
+
+dataset:
+  repo: HuggingFaceH4/MATH-500
+  revision: 6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be
+
+prompt_instruction: "Please reason step by step, and put your final answer within \\boxed{}."
+
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  max_new_tokens: 32768
+
+attempts_per_problem: 8
+base_seed: 0          # per-problem seed = common.problem_seed(base_seed, problem_id)
+
+compute:
+  gpu: A100-80GB
+
+# Drawn with common.select_problems(load_math500(), per_level=20, seed=0)
+problems:
+  # level 1
+  - test/algebra/1214.json
+  - test/algebra/1303.json
+  - test/algebra/1937.json
+  - test/algebra/841.json
+  - test/counting_and_probability/14.json
+  - test/geometry/226.json
+  - test/intermediate_algebra/1102.json
+  - test/intermediate_algebra/134.json
+  - test/intermediate_algebra/149.json
+  - test/intermediate_algebra/1714.json
+  - test/number_theory/239.json
+  - test/number_theory/342.json
+  - test/number_theory/466.json
+  - test/number_theory/612.json
+  - test/prealgebra/105.json
+  - test/prealgebra/1272.json
+  - test/prealgebra/1317.json
+  - test/prealgebra/1747.json
+  - test/prealgebra/996.json
+  - test/precalculus/1289.json
+  # level 2
+  - test/algebra/109.json
+  - test/algebra/1349.json
+  - test/algebra/2476.json
+  - test/algebra/2593.json
+  - test/algebra/2680.json
+  - test/counting_and_probability/1060.json
+  - test/counting_and_probability/190.json
+  - test/counting_and_probability/389.json
+  - test/counting_and_probability/737.json
+  - test/geometry/106.json
+  - test/geometry/248.json
+  - test/intermediate_algebra/1168.json
+  - test/number_theory/234.json
+  - test/prealgebra/1252.json
+  - test/prealgebra/65.json
+  - test/precalculus/1105.json
+  - test/precalculus/24313.json
+  - test/precalculus/34.json
+  - test/precalculus/541.json
+  - test/precalculus/742.json
+  # level 3
+  - test/algebra/1519.json
+  - test/algebra/1529.json
+  - test/algebra/170.json
+  - test/algebra/2102.json
+  - test/algebra/769.json
+  - test/geometry/65.json
+  - test/intermediate_algebra/1014.json
+  - test/intermediate_algebra/1422.json
+  - test/number_theory/1032.json
+  - test/number_theory/1185.json
+  - test/number_theory/203.json
+  - test/number_theory/459.json
+  - test/number_theory/847.json
+  - test/prealgebra/1730.json
+  - test/prealgebra/1804.json
+  - test/prealgebra/846.json
+  - test/precalculus/1082.json
+  - test/precalculus/580.json
+  - test/precalculus/801.json
+  - test/precalculus/826.json
+  # level 4
+  - test/algebra/1082.json
+  - test/algebra/1338.json
+  - test/algebra/2232.json
+  - test/algebra/2391.json
+  - test/algebra/246.json
+  - test/algebra/2570.json
+  - test/algebra/529.json
+  - test/algebra/824.json
+  - test/algebra/858.json
+  - test/algebra/972.json
+  - test/counting_and_probability/134.json
+  - test/intermediate_algebra/1779.json
+  - test/intermediate_algebra/90.json
+  - test/number_theory/1172.json
+  - test/number_theory/156.json
+  - test/number_theory/417.json
+  - test/number_theory/72.json
+  - test/prealgebra/1233.json
+  - test/prealgebra/2057.json
+  - test/precalculus/659.json
+  # level 5
+  - test/algebra/2193.json
+  - test/algebra/297.json
+  - test/algebra/509.json
+  - test/algebra/733.json
+  - test/counting_and_probability/216.json
+  - test/geometry/561.json
+  - test/geometry/880.json
+  - test/intermediate_algebra/1166.json
+  - test/intermediate_algebra/1350.json
+  - test/intermediate_algebra/1354.json
+  - test/intermediate_algebra/1544.json
+  - test/intermediate_algebra/158.json
+  - test/intermediate_algebra/232.json
+  - test/intermediate_algebra/960.json
+  - test/number_theory/1002.json
+  - test/number_theory/1128.json
+  - test/number_theory/13.json
+  - test/number_theory/427.json
+  - test/number_theory/631.json
+  - test/prealgebra/1297.json

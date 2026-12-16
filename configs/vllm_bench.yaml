@@ -1,0 +1,49 @@
+# Option B benchmark (claude.md: Generation engine): vLLM generation + Hugging Face replay on 5 problems.
+# Development only: measures tokens/s, GPU minutes per problem and cap rate, and checks the prompt ids.
+# The 5 problems are those of configs/dev.yaml (one per level), all also in pilot_v1, so speed, lengths and
+# accuracy can be compared with the current engine on the same problems. Full 32k cap, as in the pilot.
+run_name: vllm_bench
+
+engine: vllm
+
+model:
+  id: Qwen/Qwen3-4B
+  revision: 1cfa9a7208912126459214e8b04321603b3df60c
+  dtype: bfloat16
+  enable_thinking: true
+
+dataset:
+  repo: HuggingFaceH4/MATH-500
+  revision: 6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be
+
+prompt_instruction: "Please reason step by step, and put your final answer within \\boxed{}."
+
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  max_new_tokens: 32768
+
+attempts_per_problem: 8
+base_seed: 0          # per-problem seed = common.problem_seed(base_seed, problem_id)
+
+vllm:
+  chunk_size: 32                  # problems per vLLM container (32 x 8 = 256 sequences = max_num_seqs)
+  max_num_seqs: 256
+  gpu_memory_utilization: 0.90
+
+compute:
+  gpu: A100-80GB
+
+# Same draw as configs/dev.yaml: common.select_problems(load_math500(), per_level=1, seed=0)
+problems:
+  # level 1
+  - test/algebra/1303.json
+  # level 2
+  - test/number_theory/234.json
+  # level 3
+  - test/algebra/2102.json
+  # level 4
+  - test/algebra/1338.json
+  # level 5
+  - test/counting_and_probability/216.json

@@ -1,0 +1,62 @@
+# Dataset test: 5 problems from each candidate source, to measure accuracy, mixed problems, trace length,
+# cap rate and cost before choosing the next study dataset. Development only: never mixed into study data.
+run_name: datasets_dev
+
+model:
+  id: Qwen/Qwen3-4B
+  revision: 1cfa9a7208912126459214e8b04321603b3df60c
+  dtype: bfloat16
+  enable_thinking: true
+
+# Sources and pinned revisions: common.SOURCES / common.SOURCE_REVISIONS.
+# strict_only keeps problems whose reference answer is a plain number (grading stays deterministic).
+# Omni-MATH: difficulty rating >= 7 (its own labels, not our model's results); proof problems excluded.
+dataset:
+  sources:
+    - name: aime_2022_2024
+    - name: aime_2025
+    - name: omni_math
+      min_level: 7
+    - name: olympiadbench
+  strict_only: true
+
+prompt_instruction: "Please reason step by step, and put your final answer within \\boxed{}."
+
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  max_new_tokens: 32768
+
+attempts_per_problem: 8
+base_seed: 0          # per-problem seed = common.problem_seed(base_seed, problem_id)
+
+compute:
+  gpu: A100-80GB
+
+# Drawn with common.select_per_source(load_problems(dataset), per_source=5, seed=0)
+# Eligible: aime_2022_2024 88, aime_2025 29, omni_math 145, olympiadbench 446
+problems:
+  # aime_2022_2024
+  - aime/2022-I-11
+  - aime/2022-I-8
+  - aime/2023-I-8
+  - aime/2023-II-5
+  - aime/2024-I-3
+  # aime_2025
+  - aime/2025-I-9
+  - aime/2025-II-12
+  - aime/2025-II-14
+  - aime/2025-II-15
+  - aime/2025-II-6
+  # olympiadbench: dropped by the author after 4 problems (32/32 correct, too easy); olympiadbench/2894 not run
+  - olympiadbench/2636
+  - olympiadbench/2748
+  - olympiadbench/2973
+  - olympiadbench/2989
+  # omni_math
+  - omni_math/103
+  - omni_math/1177
+  - omni_math/19
+  - omni_math/295
+  - omni_math/3207

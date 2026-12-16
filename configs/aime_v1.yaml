@@ -1,0 +1,166 @@
+# Main study run: Qwen3-4B on AIME 2022-2025 (strict numeric answers: 117 problems), 8 attempts each,
+# vLLM generation (option B) + Hugging Face replay, on RunPod. See claude.md: Fixed decisions.
+# Excluded by the strict-answer rule: aime/2022-II-8 (two accepted answers), aime/2025-II-5 (answer "336^\circ").
+# The source file has 14 problems for 2023-I.
+run_name: aime_v1
+
+engine: vllm
+
+model:
+  id: Qwen/Qwen3-4B
+  revision: 1cfa9a7208912126459214e8b04321603b3df60c
+  dtype: bfloat16
+  enable_thinking: true
+
+# Sources and pinned revisions: common.SOURCES / common.SOURCE_REVISIONS.
+dataset:
+  sources:
+    - name: aime_2022_2024
+    - name: aime_2025
+  strict_only: true
+
+prompt_instruction: "Please reason step by step, and put your final answer within \\boxed{}."
+
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  max_new_tokens: 38912     # claude.md: Token cap (raised from 32768 on 2026-11-28)
+
+attempts_per_problem: 8
+base_seed: 0          # per-problem seed = common.problem_seed(base_seed, problem_id)
+
+vllm:
+  max_num_seqs: 256
+  gpu_memory_utilization: 0.90
+
+compute:
+  gpu: A100-80GB (RunPod A100 SXM4 80GB, Secure Cloud, EUR-IS-1)
+
+# All AIME 2022-2025 problems that pass the strict-answer rule, sorted by id
+problems:
+  # 2022-I
+  - aime/2022-I-1
+  - aime/2022-I-10
+  - aime/2022-I-11
+  - aime/2022-I-12
+  - aime/2022-I-13
+  - aime/2022-I-14
+  - aime/2022-I-15
+  - aime/2022-I-2
+  - aime/2022-I-3
+  - aime/2022-I-4
+  - aime/2022-I-5
+  - aime/2022-I-6
+  - aime/2022-I-7
+  - aime/2022-I-8
+  - aime/2022-I-9
+  # 2022-II
+  - aime/2022-II-1
+  - aime/2022-II-10
+  - aime/2022-II-11
+  - aime/2022-II-12
+  - aime/2022-II-13
+  - aime/2022-II-14
+  - aime/2022-II-15
+  - aime/2022-II-2
+  - aime/2022-II-3
+  - aime/2022-II-4
+  - aime/2022-II-5
+  - aime/2022-II-6
+  - aime/2022-II-7
+  - aime/2022-II-9
+  # 2023-I
+  - aime/2023-I-1
+  - aime/2023-I-10
+  - aime/2023-I-11
+  - aime/2023-I-12
+  - aime/2023-I-13
+  - aime/2023-I-14
+  - aime/2023-I-2
+  - aime/2023-I-3
+  - aime/2023-I-4
+  - aime/2023-I-5
+  - aime/2023-I-6
+  - aime/2023-I-7
+  - aime/2023-I-8
+  - aime/2023-I-9
+  # 2023-II
+  - aime/2023-II-1
+  - aime/2023-II-10
+  - aime/2023-II-11
+  - aime/2023-II-12
+  - aime/2023-II-13
+  - aime/2023-II-14
+  - aime/2023-II-15
+  - aime/2023-II-2
+  - aime/2023-II-3
+  - aime/2023-II-4
+  - aime/2023-II-5
+  - aime/2023-II-6
+  - aime/2023-II-7
+  - aime/2023-II-8
+  - aime/2023-II-9
+  # 2024-I
+  - aime/2024-I-1
+  - aime/2024-I-10
+  - aime/2024-I-11
+  - aime/2024-I-12
+  - aime/2024-I-13
+  - aime/2024-I-14
+  - aime/2024-I-15
+  - aime/2024-I-2
+  - aime/2024-I-3
+  - aime/2024-I-4
+  - aime/2024-I-5
+  - aime/2024-I-6
+  - aime/2024-I-7
+  - aime/2024-I-8
+  - aime/2024-I-9
+  # 2024-II
+  - aime/2024-II-1
+  - aime/2024-II-10
+  - aime/2024-II-11
+  - aime/2024-II-12
+  - aime/2024-II-13
+  - aime/2024-II-14
+  - aime/2024-II-15
+  - aime/2024-II-2
+  - aime/2024-II-3
+  - aime/2024-II-4
+  - aime/2024-II-5
+  - aime/2024-II-6
+  - aime/2024-II-7
+  - aime/2024-II-8
+  - aime/2024-II-9
+  # 2025-I
+  - aime/2025-I-1
+  - aime/2025-I-10
+  - aime/2025-I-11
+  - aime/2025-I-12
+  - aime/2025-I-13
+  - aime/2025-I-14
+  - aime/2025-I-15
+  - aime/2025-I-2
+  - aime/2025-I-3
+  - aime/2025-I-4
+  - aime/2025-I-5
+  - aime/2025-I-6
+  - aime/2025-I-7
+  - aime/2025-I-8
+  - aime/2025-I-9
+  # 2025-II
+  - aime/2025-II-1
+  - aime/2025-II-10
+  - aime/2025-II-11
+  - aime/2025-II-12
+  - aime/2025-II-13
+  - aime/2025-II-14
+  - aime/2025-II-15
+  - aime/2025-II-2
+  - aime/2025-II-3
+  - aime/2025-II-4
+  - aime/2025-II-6
+  - aime/2025-II-7
+  - aime/2025-II-8
+  - aime/2025-II-9

@@ -1,0 +1,68 @@
+# Dataset test 2 (development only, never mixed into study data): Qwen3-4B on the new study dataset,
+# AIME 2022-2025 + Omni-MATH difficulty >= 7 (strict numeric answers), with the vLLM engine (option B) on RunPod.
+# Measures accuracy, mixed problems, cap rate, trace length and cost per problem at the study's settings
+# (bf16, 32k cap) before the full run. These problems are resampled from scratch in the study.
+run_name: aime_omni_test
+
+engine: vllm
+
+model:
+  id: Qwen/Qwen3-4B
+  revision: 1cfa9a7208912126459214e8b04321603b3df60c
+  dtype: bfloat16
+  enable_thinking: true
+
+# Sources and pinned revisions: common.SOURCES / common.SOURCE_REVISIONS.
+dataset:
+  sources:
+    - name: aime_2022_2024
+    - name: aime_2025
+    - name: omni_math
+      min_level: 7
+  strict_only: true
+
+prompt_instruction: "Please reason step by step, and put your final answer within \\boxed{}."
+
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  max_new_tokens: 32768
+
+attempts_per_problem: 8
+base_seed: 0          # per-problem seed = common.problem_seed(base_seed, problem_id)
+
+vllm:
+  max_num_seqs: 256               # all 21 x 8 = 168 attempts at once
+  gpu_memory_utilization: 0.90
+
+compute:
+  gpu: A100-80GB (RunPod A100 SXM4 80GB, Secure Cloud, EUR-IS-1)
+
+# Drawn with common.select_per_source(load_problems(dataset), per_source=7, seed=0)
+# Eligible: aime_2022_2024 88, aime_2025 29, omni_math 145
+problems:
+  # aime_2022_2024
+  - aime/2022-I-11
+  - aime/2022-I-8
+  - aime/2023-I-10
+  - aime/2023-I-8
+  - aime/2023-II-11
+  - aime/2023-II-5
+  - aime/2024-I-3
+  # aime_2025
+  - aime/2025-I-12
+  - aime/2025-I-9
+  - aime/2025-II-12
+  - aime/2025-II-13
+  - aime/2025-II-14
+  - aime/2025-II-15
+  - aime/2025-II-6
+  # omni_math
+  - omni_math/111
+  - omni_math/1833
+  - omni_math/2529
+  - omni_math/3142
+  - omni_math/3945
+  - omni_math/4407
+  - omni_math/71
